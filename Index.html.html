@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3AROMA — Open World Game | Next Gen RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--c:#00F0FF; --c-dark:#0099aa; --y:#FFD966; --o:#FF7B2C; --r:#E63946; --bg:#050914; --bg2:#0A0F1F; --bg3:#0C1225; --card-glass:rgba(255,255,255,0.03); --border-glow:rgba(0,240,255,0.2);}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:rgba(5,9,20,0.95);border-bottom:1px solid var(--border-glow);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--c),var(--y));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:12px;color:rgba(255,255,255,0.55);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--c)}
+.nav-dl{padding:9px 20px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:1.5px;background:linear-gradient(135deg,var(--c),var(--c-dark));color:#000;border:none;cursor:pointer;text-transform:uppercase;font-family:'Exo 2',sans-serif;transition:all 0.2s}
+.nav-dl:hover{transform:scale(1.03);box-shadow:0 0 8px var(--c)}
+
+/* HERO */
+.hero{min-height:600px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:60px 32px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%, #0A0F2A, #03050C)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,240,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.05) 1px,transparent 1px);background-size:48px 48px}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1100px;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:16px}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:72px;font-weight:900;line-height:1;letter-spacing:6px;margin-bottom:8px;background:linear-gradient(135deg,#fff 0%,var(--c) 50%,var(--y) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:13px;letter-spacing:3px;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:20px}
+.hero-desc{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:28px;max-width:400px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tag{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.tag.c{background:rgba(0,240,255,0.15);color:var(--c);border:1px solid rgba(0,240,255,0.4)}
+.tag.y{background:rgba(255,217,102,0.12);color:var(--y);border:1px solid rgba(255,217,102,0.3)}
+.tag.r{background:rgba(230,57,70,0.15);color:var(--r);border:1px solid rgba(230,57,70,0.4)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;background:linear-gradient(135deg,var(--c),#00b4cc);color:#000;font-family:'Exo 2',sans-serif;transition:transform .15s, box-shadow .2s}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 0 12px var(--c)}
+.btn-outline{padding:13px 24px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);font-family:'Exo 2',sans-serif}
+.btn-outline:hover{border-color:var(--c);background:rgba(0,240,255,0.1)}
+.hero-chars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.char-card{border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.08);transition:transform 0.2s}
+.char-card:hover{transform:translateY(-5px);border-color:var(--c);}
+.char-card.big{grid-column:span 2}
+.char-card svg{width:100%;display:block}
+.char-name{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(0deg,rgba(5,9,20,0.98) 0%,transparent 100%);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+/* STRIPE */
+.stripe{padding:14px 32px;background:linear-gradient(90deg,var(--r),var(--o),var(--y));display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+.stripe-item{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#000;opacity:0.9}
+
+/* FEATURES */
+.features{padding:80px 32px;background:var(--bg2)}
+.sec-header{text-align:center;margin-bottom:52px}
+.sec-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--c);margin-bottom:12px;display:block}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:34px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1000px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid rgba(0,240,255,0.1)}
+.feat{padding:32px 26px;background:rgba(255,255,255,0.03);transition:all .2s;position:relative;overflow:hidden}
+.feat:hover{background:rgba(0,240,255,0.07);transform:translateY(-2px)}
+.feat-num{font-family:'Orbitron',sans-serif;font-size:44px;font-weight:900;opacity:0.08;position:absolute;top:12px;right:16px}
+.feat-icon-wrap{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:24px}
+.ic-c{background:rgba(0,240,255,0.15)}
+.ic-y{background:rgba(255,217,102,0.12)}
+.ic-o{background:rgba(255,123,44,0.12)}
+.ic-r{background:rgba(230,57,70,0.12)}
+.feat-title{font-size:16px;font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.feat-body{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6}
+
+/* CHARACTERS */
+.chars-section{padding:80px 32px;background:var(--bg)}
+.chars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.char-showcase{border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.06);transition:transform 0.25s, border-color 0.2s;cursor:pointer;background:rgba(0,0,0,0.4)}
+.char-showcase:hover{transform:translateY(-8px);border-color:var(--c);}
+.char-showcase svg{width:100%;display:block}
+.char-info{padding:14px;background:linear-gradient(0deg,#03050C,transparent)}
+.char-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.c1 .char-role{color:var(--c)} .c2 .char-role{color:var(--r)} .c3 .char-role{color:var(--y)} .c4 .char-role{color:var(--o)}
+.char-cname{font-size:15px;font-weight:700;color:#fff;letter-spacing:1px}
+.char-stat{margin-top:10px;display:flex;gap:4px}
+.stat-bar{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,0.1);overflow:hidden}
+.stat-fill{height:100%;border-radius:2px}
+
+/* WORLD */
+.world-section{padding:80px 32px;background:var(--bg3);position:relative}
+.world-inner{max-width:1000px;margin:0 auto}
+.world-scene{border-radius:20px;overflow:hidden;margin-top:40px;border:1px solid var(--border-glow);background:#030614}
+.world-scene svg{display:block;width:100%}
+.world-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px}
+.wstat{padding:22px;background:rgba(255,255,255,0.03);text-align:center}
+.wstat-n{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;margin-bottom:4px}
+.wstat-l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+
+/* DOWNLOAD + NEWSLETTER */
+.dl-section{padding:90px 32px;background:linear-gradient(135deg,var(--bg) 0%,#0A0B1A 100%);text-align:center;position:relative}
+.dl-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(0,240,255,0.08) 0%,transparent 70%)}
+.dl-title{font-family:'Orbitron',sans-serif;font-size:48px;font-weight:900;letter-spacing:4px;margin-bottom:12px;background:linear-gradient(90deg,var(--c),var(--y),var(--o),var(--r));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dl-sub{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:44px}
+.dl-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.dl-btn{display:flex;align-items:center;gap:14px;padding:16px 32px;border-radius:14px;border:none;cursor:pointer;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:transform 0.2s, box-shadow 0.2s}
+.dl-btn:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,0.4)}
+.dl-btn.win{background:linear-gradient(135deg,#0f172a,#00c6ff);color:#fff}
+.dl-btn.mac{background:linear-gradient(135deg,#1e1b2e,#7c7cbc);color:#fff}
+.dl-btn.apk{background:linear-gradient(135deg,#1a3a2a,#66ff66);color:#000}
+.dl-btn svg{width:24px;height:24px;fill:currentColor}
+.dl-btn-text{text-align:left}
+.dl-btn-text small{display:block;font-size:9px;opacity:0.75}
+.newsletter{max-width:500px;margin:0 auto;background:rgba(0,240,255,0.05);border-radius:60px;padding:8px;display:flex;gap:8px;border:1px solid rgba(0,240,255,0.2)}
+.newsletter input{flex:1;background:transparent;border:none;padding:12px 20px;color:#fff;font-family:'Exo 2',sans-serif;outline:none;font-size:14px}
+.newsletter input::placeholder{color:rgba(255,255,255,0.4)}
+.newsletter button{background:linear-gradient(135deg,var(--c),var(--c-dark));border:none;padding:0 24px;border-radius:40px;font-weight:700;cursor:pointer;font-family:'Exo 2',sans-serif;color:#000;letter-spacing:1px}
+.msg-toast{color:var(--y);font-size:12px;margin-top:12px;}
+
+/* FOOTER */
+.footer{padding:24px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#02040c;border-top:1px solid var(--border-glow)}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:rgba(255,255,255,0.3);letter-spacing:3px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:11px;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--c)}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .chars-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-title{font-size:48px}
+  .world-stats{grid-template-columns:repeat(2,1fr)}
+  .dl-btns{flex-direction:column;align-items:center}
+  .stripe{gap:20px}
+  .newsletter{flex-direction:column;border-radius:28px;padding:12px}
+  .newsletter button{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">3AROMA</div>
+  <div class="nav-links">
+    <a href="#world">World</a>
+    <a href="#characters">Characters</a>
+    <a href="#features">Features</a>
+    <a href="#download">Download</a>
+  </div>
+  <button class="nav-dl" id="navDownloadBtn">Download Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>New Era — Fragmented Realms</div>
+      <div class="hero-title">3AROMA</div>
+      <div class="hero-sub">Open World · Next Level RPG</div>
+      <p class="hero-desc">A massive neon-drenched open world where every choice reshapes your fate. Explore, fight, and build your legend from the ground up.</p>
+      <div class="hero-tags"><span class="tag c">Open World</span><span class="tag y">Action RPG</span><span class="tag r">Multiplayer</span></div>
+      <div class="hero-btns"><button class="btn-primary" id="heroPlayBtn">Play Free Now</button><button class="btn-outline" id="trailerBtn">Watch Trailer</button></div>
+    </div>
+    <div class="hero-chars">
+      <div class="char-card big">
+        <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0520"/><stop offset="100%" stop-color="#050d1a"/></linearGradient></defs><rect width="500" height="260" fill="url(#hbg)"/><polygon points="0,230 60,110 120,230" fill="#0f0830" opacity="0.7"/><polygon points="90,230 160,75 230,230" fill="#0c0626" opacity="0.8"/><polygon points="220,230 290,85 360,230" fill="#0f0830" opacity="0.7"/><polygon points="340,230 400,110 460,230" fill="#0b051e" opacity="0.6"/><rect x="0" y="185" width="500" height="75" fill="#050210" opacity="0.9"/><ellipse cx="340" cy="160" rx="70" ry="70" fill="#FF7B2C" opacity="0.2"/><ellipse cx="120" cy="150" rx="55" ry="55" fill="#00F0FF" opacity="0.2"/><rect x="232" y="130" width="36" height="48" rx="6" fill="#1a0840" stroke="#00F0FF" stroke-width="0.7"/><rect x="237" y="108" width="26" height="25" rx="5" fill="#150630" stroke="#00F0FF"/><ellipse cx="250" cy="105" rx="12" ry="12" fill="#1e0a48" stroke="#00F0FF"/><rect x="215" y="135" width="18" height="10" rx="3" fill="#00F0FF" opacity="0.5"/><rect x="267" y="135" width="18" height="10" rx="3" fill="#00F0FF" opacity="0.5"/><rect x="215" y="134" width="12" height="34" rx="4" fill="#12063a" stroke="#00F0FF"/><rect x="273" y="134" width="12" height="34" rx="4" fill="#12063a" stroke="#00F0FF"/><rect x="198" y="138" width="20" height="4" rx="2" fill="#E63946" opacity="0.9"/><rect x="282" y="138" width="20" height="4" rx="2" fill="#FFD966" opacity="0.9"/><rect x="238" y="114" width="6" height="3" rx="1" fill="#00F0FF"/><rect x="256" y="114" width="6" height="3" rx="1" fill="#00F0FF"/></svg>
+        <div class="char-name" style="color:var(--c)">ZYON — GHOST OF THE WASTES</div>
+      </div>
+      <div class="char-card"><svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#1a0510"/><ellipse cx="120" cy="130" rx="90" ry="45" fill="#E63946" opacity="0.12"/><rect x="103" y="58" width="34" height="68" rx="6" fill="#3d0515" stroke="#E63946" stroke-width="0.6"/><rect x="108" y="38" width="24" height="23" rx="5" fill="#2a0310" stroke="#E63946"/><ellipse cx="120" cy="36" rx="11" ry="11" fill="#3d0515" stroke="#E63946"/><rect x="103" y="126" width="11" height="22" rx="3" fill="#3d0515"/><rect x="126" y="126" width="11" height="22" rx="3" fill="#3d0515"/><rect x="90" y="63" width="14" height="9" rx="2" fill="#E63946" opacity="0.5"/><rect x="136" y="63" width="14" height="9" rx="2" fill="#E63946" opacity="0.5"/><rect x="90" y="62" width="10" height="32" rx="4" fill="#2a0310" stroke="#E63946"/><rect x="140" y="62" width="10" height="32" rx="4" fill="#2a0310" stroke="#E63946"/><rect x="74" y="65" width="20" height="4" rx="2" fill="#FF7B2C" opacity="0.9"/><rect x="146" y="65" width="20" height="4" rx="2" fill="#FF7B2C" opacity="0.9"/></svg><div class="char-name" style="color:var(--r);font-size:10px">KIRA — FURY</div></div>
+      <div class="char-card"><svg viewBox="0 0 240 160"><rect width="240" height="160" fill="#100d00"/><ellipse cx="120" cy="130" rx="90" ry="45" fill="#FFD966" opacity="0.1"/><rect x="102" y="58" width="36" height="68" rx="6" fill="#2a2000" stroke="#FFD966"/><rect x="107" y="36" width="26" height="25" rx="6" fill="#201800" stroke="#FFD966"/><ellipse cx="120" cy="34" rx="12" ry="12" fill="#2a2000" stroke="#FFD966"/><rect x="102" y="126" width="12" height="22" rx="3" fill="#2a2000"/><rect x="126" y="126" width="12" height="22" rx="3" fill="#2a2000"/><rect x="88" y="63" width="15" height="9" rx="2" fill="#FFD966" opacity="0.4"/><rect x="137" y="63" width="15" height="9" rx="2" fill="#FFD966" opacity="0.4"/><rect x="70" y="60" width="22" height="5" rx="2" fill="#FFD966" opacity="0.8"/><rect x="148" y="60" width="22" height="5" rx="2" fill="#FFD966" opacity="0.8"/><ellipse cx="116" cy="29" rx="7" ry="4" fill="#FFD966" opacity="0.35"/></svg><div class="char-name" style="color:var(--y);font-size:10px">REX — BULWARK</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"><span class="stripe-item">OPEN WORLD</span><span class="stripe-sep"></span><span class="stripe-item">SEASON 3 LIVE</span><span class="stripe-sep"></span><span class="stripe-item">CROSS-PLATFORM</span><span class="stripe-sep"></span><span class="stripe-item">FREE TO PLAY</span></div>
+
+<section class="features" id="features"><div class="sec-header"><span class="sec-label">Core Systems</span><div class="sec-title">NEXT GEN EXPERIENCE</div></div>
+<div class="feat-grid"><div class="feat"><div class="feat-num" style="color:var(--c)">01</div><div class="feat-icon-wrap ic-c">🌍</div><div class="feat-title">Dynamic Ecosystem</div><p class="feat-body">Weather, day/night cycles, and living factions react to player actions.</p></div>
+<div class="feat"><div class="feat-num" style="color:var(--y)">02</div><div class="feat-icon-wrap ic-y">⚔️</div><div class="feat-title">Fluid Combat</div><p class="feat-body">Skill-based dodges, parries, and devastating ultimate abilities.</p></div>
+<div class="feat"><div class="feat-num" style="color:var(--o)">03</div><div class="feat-icon-wrap ic-o">🧬</div><div class="feat-title">Cyber Enhancements</div><p class="feat-body">Modify your body with cyberware to unlock unique playstyles.</p></div></div></section>
+
+<section class="chars-section" id="characters"><div class="sec-header"><span class="sec-label">Heroes</span><div class="sec-title">CHOOSE YOUR LEGEND</div></div>
+<div class="chars-grid"><div class="char-showcase c1"><svg viewBox="0 0 200 270"><rect width="200" height="270" fill="#030a10"/><ellipse cx="100" cy="230" rx="90" ry="55" fill="#00F0FF" opacity="0.12"/><rect x="80" y="115" width="40" height="90" rx="6" fill="#041830" stroke="#00F0FF"/><rect x="85" y="82" width="30" height="36" rx="6" fill="#031020" stroke="#00F0FF"/><ellipse cx="100" cy="80" rx="14" ry="14" fill="#041830" stroke="#00F0FF"/><rect x="80" y="205" width="16" height="36" rx="4" fill="#031020"/><rect x="104" y="205" width="16" height="36" rx="4" fill="#031020"/><rect x="63" y="120" width="18" height="12" rx="3" fill="#00F0FF" opacity="0.5"/><rect x="119" y="120" width="18" height="12" rx="3" fill="#00F0FF" opacity="0.5"/><rect x="63" y="118" width="12" height="44" rx="4" fill="#031020" stroke="#00F0FF"/><rect x="125" y="118" width="12" height="44" rx="4" fill="#031020" stroke="#00F0FF"/><rect x="44" y="122" width="24" height="4" rx="2" fill="#E63946" opacity="0.9"/><rect x="132" y="122" width="24" height="4" rx="2" fill="#00F0FF" opacity="0.9"/></svg><div class="char-info"><div class="char-role">Stealth</div><div class="char-cname">ZYON</div><div class="char-stat"><div class="stat-bar"><div class="stat-fill" style="width:92%;background:var(--c)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:65%;background:var(--c)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:80%;background:var(--c)"></div></div></div></div></div>
+<div class="char-showcase c2"><svg viewBox="0 0 200 270"><rect width="200" height="270" fill="#100008"/><ellipse cx="100" cy="230" rx="90" ry="55" fill="#E63946" opacity="0.14"/><rect x="80" y="110" width="40" height="95" rx="6" fill="#25010f" stroke="#E63946"/><rect x="85" y="78" width="30" height="36" rx="6" fill="#1a010a" stroke="#E63946"/><ellipse cx="100" cy="76" rx="14" ry="14" fill="#25010f" stroke="#E63946"/><rect x="80" y="205" width="16" height="36" rx="4" fill="#1a010a"/><rect x="104" y="205" width="16" height="36" rx="4" fill="#1a010a"/><rect x="63" y="115" width="18" height="12" rx="3" fill="#E63946" opacity="0.5"/><rect x="119" y="115" width="18" height="12" rx="3" fill="#E63946" opacity="0.5"/><rect x="42" y="115" width="26" height="4" rx="2" fill="#FF7B2C" opacity="0.9"/><rect x="132" y="115" width="26" height="4" rx="2" fill="#E63946" opacity="0.9"/></svg><div class="char-info"><div class="char-role">Assault</div><div class="char-cname">KIRA</div><div class="char-stat"><div class="stat-bar"><div class="stat-fill" style="width:96%;background:var(--r)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:72%;background:var(--r)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:58%;background:var(--r)"></div></div></div></div></div>
+<div class="char-showcase c3"><svg viewBox="0 0 200 270"><rect width="200" height="270" fill="#0e0c00"/><ellipse cx="100" cy="230" rx="90" ry="55" fill="#FFD966" opacity="0.12"/><rect x="78" y="110" width="44" height="95" rx="6" fill="#201e00" stroke="#FFD966"/><rect x="83" y="74" width="34" height="40" rx="6" fill="#181600" stroke="#FFD966"/><ellipse cx="100" cy="72" rx="16" ry="16" fill="#201e00" stroke="#FFD966"/><rect x="78" y="205" width="17" height="36" rx="4" fill="#181600"/><rect x="105" y="205" width="17" height="36" rx="4" fill="#181600"/><rect x="60" y="115" width="19" height="12" rx="3" fill="#FFD966" opacity="0.4"/><rect x="121" y="115" width="19" height="12" rx="3" fill="#FFD966" opacity="0.4"/><rect x="38" y="110" width="28" height="5" rx="2" fill="#FFD966" opacity="0.9"/><rect x="134" y="110" width="28" height="5" rx="2" fill="#FFD966" opacity="0.9"/></svg><div class="char-info"><div class="char-role">Tank</div><div class="char-cname">REX</div><div class="char-stat"><div class="stat-bar"><div class="stat-fill" style="width:78%;background:var(--y)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:97%;background:var(--y)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:68%;background:var(--y)"></div></div></div></div></div>
+<div class="char-showcase c4"><svg viewBox="0 0 200 270"><rect width="200" height="270" fill="#100500"/><ellipse cx="100" cy="230" rx="90" ry="55" fill="#FF7B2C" opacity="0.12"/><rect x="80" y="112" width="40" height="93" rx="6" fill="#1e0c00" stroke="#FF7B2C"/><rect x="85" y="78" width="30" height="38" rx="6" fill="#160800" stroke="#FF7B2C"/><ellipse cx="100" cy="76" rx="14" ry="14" fill="#1e0c00" stroke="#FF7B2C"/><rect x="80" y="205" width="15" height="36" rx="4" fill="#160800"/><rect x="105" y="205" width="15" height="36" rx="4" fill="#160800"/><rect x="42" y="114" width="26" height="5" rx="2" fill="#FF7B2C" opacity="0.9"/><rect x="132" y="114" width="26" height="5" rx="2" fill="#FFD966" opacity="0.9"/></svg><div class="char-info"><div class="char-role">Demolisher</div><div class="char-cname">NOVA</div><div class="char-stat"><div class="stat-bar"><div class="stat-fill" style="width:88%;background:var(--o)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:82%;background:var(--o)"></div></div><div class="stat-bar"><div class="stat-fill" style="width:93%;background:var(--o)"></div></div></div></div></div></div></section>
+
+<section class="world-section" id="world"><div class="world-inner"><div class="sec-header"><span class="sec-label">Map</span><div class="sec-title">THE FRAGMENTED ZONE</div></div><div class="world-scene"><svg viewBox="0 0 900 320"><defs><linearGradient id="wsky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#020820"/><stop offset="100%" stop-color="#060214"/></linearGradient></defs><rect width="900" height="320" fill="url(#wsky)"/><ellipse cx="200" cy="220" rx="200" ry="110" fill="#E63946" opacity="0.12"/><ellipse cx="700" cy="200" rx="210" ry="120" fill="#00F0FF" opacity="0.12"/><polygon points="0,270 0,160 55,100 110,150 145,95 200,140 220,270" fill="#0a0520"/><polygon points="510,270 535,115 585,70 640,105 680,270" fill="#0a0520"/><rect x="0" y="230" width="900" height="90" fill="#03020c" opacity="0.98"/><rect x="88" y="168" width="68" height="115" rx="3" fill="#0e0830" stroke="#00F0FF" stroke-width="0.6"/><rect x="180" y="196" width="46" height="86" rx="2" fill="#0c0625" stroke="#E63946"/><rect x="368" y="152" width="164" height="130" rx="4" fill="#080318" stroke="#00F0FF"/><rect x="606" y="188" width="58" height="94" rx="3" fill="#0a0520" stroke="#FFD966"/><rect x="720" y="196" width="35" height="86" rx="2" fill="#080318" stroke="#FF7B2C"/></svg></div><div class="world-stats"><div class="wstat"><div class="wstat-n" style="color:var(--c)">75km²</div><div class="wstat-l">World Size</div></div><div class="wstat"><div class="wstat-n" style="color:var(--y)">280+</div><div class="wstat-l">Missions</div></div><div class="wstat"><div class="wstat-n" style="color:var(--o)">32</div><div class="wstat-l">Players / Server</div></div><div class="wstat"><div class="wstat-n" style="color:var(--r)">4K HDR</div><div class="wstat-l">Graphics</div></div></div></div></section>
+
+<section class="dl-section" id="download"><div class="dl-glow"></div><div class="dl-title">DOWNLOAD 3AROMA</div><p class="dl-sub">Free to play. Cross-save enabled. Join millions of players.</p><div class="dl-btns"><button class="dl-btn win" id="dlWin"><svg viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.549H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.949"/></svg><div class="dl-btn-text"><small>Download for</small><span>Windows</span></div></button><button class="dl-btn mac" id="dlMac"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16z"/></svg><div class="dl-btn-text"><small>Download for</small><span>macOS</span></div></button><button class="dl-btn apk" id="dlApk"><svg viewBox="0 0 24 24"><path d="M17.5 15a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm-11 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.8 9H6.2L4.5 5.6C6.2 4.6 8.9 4 12 4s5.8.6 7.5 1.6L17.8 9zm1.9 1H4.3L2 6.8C3.5 5.2 7.4 3 12 3s8.5 2.2 10 3.8L19.7 10z"/></svg><div class="dl-btn-text"><small>Download for</small><span>Android</span></div></button></div>
+<div class="newsletter"><input type="email" id="newsEmail" placeholder="Enter email for exclusive beta access"><button id="subscribeBtn">Subscribe</button></div><div id="subscribeMsg" class="msg-toast"></div></section>
+
+<footer class="footer"><div class="footer-logo">3AROMA</div><div class="footer-copy">© 2026 3AROMA Studios · All rights reserved</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a></div></footer>
+
+<script>
+// Backend simulation (mock API + local storage)
+(function() {
+  // Smooth scroll for all nav links and buttons
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', (e) => { e.preventDefault(); const href = a.getAttribute('href'); if(href) scrollToSection(href.substring(1)); });
+  });
+  document.getElementById('navDownloadBtn').addEventListener('click', () => scrollToSection('download'));
+  document.getElementById('heroPlayBtn').addEventListener('click', () => scrollToSection('download'));
+  document.getElementById('trailerBtn').addEventListener('click', () => alert("🎬 Trailer coming soon! Stay tuned for the cinematic reveal."));
+  
+  // Download handlers (mock analytics & backend)
+  const trackDownload = (platform) => {
+    console.log(`[backend] download_click: ${platform} at ${new Date().toISOString()}`);
+    alert(`✅ ${platform} version download started! (simulated)\nServer logged your request.`);
+    // You can implement actual download links later
+  };
+  document.getElementById('dlWin').addEventListener('click', () => trackDownload('Windows'));
+  document.getElementById('dlMac').addEventListener('click', () => trackDownload('macOS'));
+  document.getElementById('dlApk').addEventListener('click', () => trackDownload('Android APK'));
+  
+  // Newsletter subscription with backend POST simulation + localstorage persistence
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  const emailInput = document.getElementById('newsEmail');
+  const msgDiv = document.getElementById('subscribeMsg');
+  
+  // Fake API endpoint simulation (using fetch but to mock)
+  const subscribeEmail = async (email) => {
+    // Simulate backend request with delay
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if(email && email.includes('@') && email.includes('.')) {
+          // Store in localStorage as "3aroma_subscribers"
+          let subs = JSON.parse(localStorage.getItem('3aroma_subs') || '[]');
+          if(!subs.includes(email)) {
+            subs.push(email);
+            localStorage.setItem('3aroma_subs', JSON.stringify(subs));
+          }
+          resolve({ success: true, message: '🎉 Subscribed! Check your inbox for beta access.' });
+        } else {
+          reject({ success: false, message: '❌ Invalid email address. Please try again.' });
+        }
+      }, 300);
+    });
+  };
+  
+  subscribeBtn.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    msgDiv.innerHTML = '⏳ Sending request...';
+    try {
+      const res = await subscribeEmail(email);
+      msgDiv.innerHTML = res.message;
+      msgDiv.style.color = '#FFD966';
+      emailInput.value = '';
+      setTimeout(() => { msgDiv.innerHTML = ''; }, 3000);
+    } catch(err) {
+      msgDiv.innerHTML = err.message;
+      msgDiv.style.color = '#E63946';
+      setTimeout(() => { msgDiv.innerHTML = ''; }, 3000);
+    }
+  });
+  
+  // extra: dynamic welcome + stats counter (backend ready for real analytics)
+  window.addEventListener('load', () => {
+    console.log("3AROMA Fullstack ready — UI enhanced, backend hooks active.");
+    // show any active promo
+    if(localStorage.getItem('3aroma_subs')?.length) {
+      console.log("Existing subscribers: ", JSON.parse(localStorage.getItem('3aroma_subs')).length);
+    }
+  });
+  
+  // additional API stub: if you want to fetch live player count (simulated)
+  const updateLiveCount = () => {
+    const fakeCount = Math.floor(12450 + Math.random() * 1500);
+    const stripeItems = document.querySelectorAll('.stripe-item');
+    if(stripeItems.length) {
+      // optional dynamic count display
+    }
+  };
+  setInterval(updateLiveCount, 30000);
+})();
+</script>
+</body>
+</html>
